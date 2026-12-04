@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VoltPulse — Modern U.S. Energy Rate &amp; Clean Power Marketplace</title>
+  <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk for bold geometric fintech/cleantech typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+            display: ['"Space Grotesk"', '"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              200: '#a7f3d0',
+              300: '#6ee7b7',
+              400: '#34d399',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            },
+            volt: {
+              DEFAULT: '#00C853',
+              electric: '#00E676',
+              dark: '#0A1914',
+            }
+          },
+          boxShadow: {
+            'soft': '0 10px 40px -10px rgba(6, 78, 59, 0.08)',
+            'glow': '0 0 25px rgba(16, 185, 129, 0.25)',
+            'card': '0 4px 20px -2px rgba(15, 23, 42, 0.05)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom subtle grid background and glassmorphic utilities */
+    body {
+      background-color: #ffffff;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .bg-clean-grid {
+      background-image: 
+        linear-gradient(to right, rgba(16, 185, 129, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(16, 185, 129, 0.045) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    .glass-header {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+    }
+
+    /* Custom range slider styling */
+    input[type="range"].volt-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 9999px;
+      outline: none;
+    }
+    input[type="range"].volt-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #059669;
+      border: 4px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(5, 150, 105, 0.45);
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+    input[type="range"].volt-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+      background: #047857;
+    }
+    input[type="range"].volt-slider::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #059669;
+      border: 4px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(5, 150, 105, 0.45);
+      cursor: pointer;
+    }
+
+    /* Hide scrollbar for horizontal pill bar on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="font-sans text-slate-900 selection:bg-brand-100 selection:text-brand-900">
+
+  <!-- Hidden iframe target for silent background fallback form submission (zero pop-ups, zero redirects) -->
+  <iframe name="silent_dispatch_frame" id="silent_dispatch_frame" style="display:none;width:0;height:0;border:0;" aria-hidden="true" tabindex="-1"></iframe>
+
+  <!-- 1. STICKY GLASSMORPHIC HEADER -->
+  <header class="sticky top-0 z-40 glass-header transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-18 py-3.5">
+        <!-- Brand Mark -->
+        <a href="#" class="flex items-center gap-2.5 group focus:outline-none">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center text-white shadow-glow transition-transform group-hover:scale-105">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-display font-bold text-xl tracking-tight text-slate-900 leading-none">
+              Volt<span class="text-brand-600">Pulse</span>
+            </span>
+            <span class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 mt-0.5">U.S. Energy Exchange</span>
+          </div>
+        </a>
+
+        <!-- Center Anchor Navigation -->
+        <nav class="hidden md:flex items-center gap-8">
+          <a href="#estimator" class="text-sm font-semibold text-slate-600 hover:text-brand-600 transition-colors">Rate Estimator</a>
+          <a href="#breakdown" class="text-sm font-semibold text-slate-600 hover:text-brand-600 transition-colors">Market Savings</a>
+          <a href="#plans" class="text-sm font-semibold text-slate-600 hover:text-brand-600 transition-colors">Live Plans</a>
+          <a href="#compare-section" class="text-sm font-semibold text-slate-600 hover:text-brand-600 transition-colors">Side-by-Side</a>
+        </nav>
+
+        <!-- Live Compare Plans Badge Counter -->
+        <div class="flex items-center gap-3">
+          <button
+            id="headerCompareBtn"
+            type="button"
+            onclick="openCompareModal()"
+            class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-slate-900 hover:bg-brand-700 text-white text-sm font-semibold transition-all shadow-sm active:scale-95"
+          >
+            <svg class="w-4 h-4 text-brand-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+            </svg>
+            <span>Compare Plans</span>
+            <span
+              id="headerCompareBadge"
+              class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full bg-brand-500 text-white text-xs font-bold font-display"
+            >
+              2
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. HERO & INTERACTIVE RATE ESTIMATOR -->
+  <section id="estimator" class="relative bg-clean-grid pt-12 pb-16 sm:pt-16 sm:pb-24 border-b border-slate-100 overflow-hidden">
+    <!-- Subtle ambient green glow -->
+    <div class="pointer-events-none absolute -top-24 right-1/4 w-96 h-96 rounded-full bg-brand-400/10 blur-3xl"></div>
+    <div class="pointer-events-none absolute bottom-0 left-1/3 w-80 h-80 rounded-full bg-emerald-300/10 blur-3xl"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Top Hero Copy -->
+      <div class="max-w-3xl mx-auto text-center mb-10 sm:mb-12">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-50 border border-brand-200/80 text-brand-800 text-xs font-bold tracking-wide uppercase mb-5">
+          <span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
+          Real-Time Deregulated Electricity &amp; Clean Grid Rates
+        </div>
+        <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-slate-950 leading-[1.08]">
+          Transparent power rates, engineered for <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-emerald-500">clarity &amp; savings.</span>
+        </h1>
+        <p class="mt-5 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
+          Compare verified residential and commercial electricity plans across major U.S. deregulated grids. No hidden tiered gimmicks—just true effective ¢/kWh pricing.
+        </p>
+      </div>
+
+      <!-- Interactive Estimator Control Card -->
+      <div class="max-w-5xl mx-auto bg-white rounded-3xl border border-slate-200/90 shadow-soft p-5 sm:p-8 lg:p-10">
+        <!-- Top Row: Customer Type Toggle & Active Market Pill -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-6 border-b border-slate-100">
+          <!-- Residential vs Commercial Segmented Control -->
+          <div class="inline-flex p-1.5 rounded-2xl bg-slate-100 border border-slate-200/60 self-start">
+            <button
+              type="button"
+              id="btnResidential"
+              onclick="setCustomerType('residential')"
+              class="px-5 py-2.5 rounded-xl text-sm font-bold transition-all bg-white text-slate-900 shadow-sm flex items-center gap-2"
+            >
+              <svg class="w-4 h-4 text-brand-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+              </svg>
+              Residential
+            </button>
+            <button
+              type="button"
+              id="btnCommercial"
+              onclick="setCustomerType('commercial')"
+              class="px-5 py-2.5 rounded-xl text-sm font-bold transition-all text-slate-600 hover:text-slate-900 flex items-center gap-2"
+            >
+              <svg class="w-4 h-4 text-slate-500" id="iconCommercial" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+              </svg>
+              Commercial
+            </button>
+          </div>
+
+          <!-- Active Location / Utility Indicator -->
+          <div class="flex items-center gap-2.5 text-sm">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-brand-50 text-brand-800 font-semibold border border-brand-200/70">
+              <svg class="w-4 h-4 text-brand-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <span id="activeLocationLabel">Houston, TX • 77002</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Middle Row: ZIP Code Search + Market Selector -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-end">
+          <!-- U.S. ZIP Code Search Form -->
+          <form id="zipSearchForm" class="lg:col-span-6" onsubmit="handleZipSearch(event)">
+            <label for="zipInput" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+              U.S. Service ZIP Code
+            </label>
+            <div class="relative flex items-center">
+              <div class="absolute left-4 text-slate-400 pointer-events-none">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+              </div>
+              <input
+                type="text"
+                id="zipInput"
+                name="zipCode"
+                value="77002"
+                maxlength="10"
+                placeholder="Enter ZIP (e.g. 77002, 19103, 43215, 60601, 10001)"
+                class="w-full pl-11 pr-32 py-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-slate-900 font-display font-bold text-base focus:bg-white focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 outline-none transition-all"
+                required
+              />
+              <button
+                type="submit"
+                id="zipSubmitBtn"
+                class="absolute right-2 px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm transition-all shadow-sm active:scale-95"
+              >
+                Check Rates
+              </button>
+            </div>
+          </form>
+
+          <!-- Deregulated Market / Utility Selector -->
+          <div class="lg:col-span-6">
+            <label for="marketSelect" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+              Deregulated Grid / Local Utility (TDSP / EDC)
+            </label>
+            <div class="relative">
+              <select
+                id="marketSelect"
+                onchange="handleMarketChange(this.value)"
+                class="w-full appearance-none px-4 py-3.5 pr-10 rounded-2xl bg-slate-50 border border-slate-200 text-slate-900 font-semibold text-base focus:bg-white focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 outline-none transition-all cursor-pointer"
+              >
+                <option value="ERCOT">Texas — ERCOT (CenterPoint / Oncor)</option>
+                <option value="PJM_PA">Pennsylvania — PJM (PECO / PPL Electric)</option>
+                <option value="AEP_OH">Ohio — PJM (AEP Ohio / Duke Energy)</option>
+                <option value="COMED_IL">Illinois — PJM (ComEd Northern IL)</option>
+                <option value="NYISO_NY">New York — NYISO (Con Edison / National Grid)</option>
+              </select>
+              <div class="pointer-events-none absolute inset-y-0 right-4 flex items-center text-slate-500">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Row: Monthly Usage (kWh) Tier Selector & Slider -->
+        <div class="mt-7 pt-6 border-t border-slate-100">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Estimated Monthly Usage</span>
+              <div class="flex items-baseline gap-2 mt-0.5">
+                <span id="kwhDisplayValue" class="font-display font-bold text-2xl sm:text-3xl text-slate-950">1,000</span>
+                <span class="text-sm font-bold text-brand-600">kWh / month</span>
+                <span id="homeSizeHint" class="text-xs text-slate-500 ml-1">(Avg. 2–3 bedroom home)</span>
+              </div>
+            </div>
+
+            <!-- Quick Preset Tier Buttons -->
+            <div id="tierPresetContainer" class="flex flex-wrap items-center gap-2">
+              <!-- Populated dynamically based on Residential vs Commercial -->
+            </div>
+          </div>
+
+          <input
+            type="range"
+            id="kwhSlider"
+            min="300"
+            max="3000"
+            step="50"
+            value="1000"
+            oninput="handleSliderInput(this.value)"
+            class="w-full volt-slider"
+          />
+          <div class="flex justify-between text-[11px] font-semibold text-slate-400 mt-2">
+            <span id="sliderMinLabel">300 kWh</span>
+            <span id="sliderMidLabel">1,500 kWh</span>
+            <span id="sliderMaxLabel">3,000 kWh</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. INTERACTIVE SAVINGS & RATE BREAKDOWN BAR -->
+  <section id="breakdown" class="py-8 bg-slate-50/70 border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <!-- Metric 1: Lowest Effective Rate -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-card flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Lowest Effective Rate</span>
+            <span class="w-8 h-8 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+              </svg>
+            </span>
+          </div>
+          <div class="mt-3 flex items-baseline gap-1.5">
+            <span id="statLowestRate" class="font-display font-bold text-3xl text-brand-600">11.4¢</span>
+            <span class="text-xs font-semibold text-slate-500">/ kWh</span>
+          </div>
+          <p id="statLowestProvider" class="mt-1.5 text-xs text-slate-500 truncate">Via Rhythm Energy • Includes TDSP</p>
+        </div>
+
+        <!-- Metric 2: Estimated Monthly Bill -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-card flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Est. Lowest Monthly Bill</span>
+            <span class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </span>
+          </div>
+          <div class="mt-3 flex items-baseline gap-1.5">
+            <span id="statMonthlyBill" class="font-display font-bold text-3xl text-slate-900">$114.00</span>
+            <span class="text-xs font-semibold text-slate-500">/ mo</span>
+          </div>
+          <p id="statBillUsageNote" class="mt-1.5 text-xs text-slate-500">Calculated at 1,000 kWh usage</p>
+        </div>
+
+        <!-- Metric 3: Annual Savings vs Default Utility -->
+        <div class="bg-gradient-to-br from-brand-700 to-brand-900 rounded-2xl p-5 text-white shadow-soft flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-200">Est. Annual Savings</span>
+            <span class="px-2 py-0.5 rounded-full bg-brand-500/30 border border-brand-400/40 text-[11px] font-bold text-brand-100">
+              vs. Utility Default
+            </span>
+          </div>
+          <div class="mt-3 flex items-baseline gap-2">
+            <span id="statAnnualSavings" class="font-display font-bold text-3xl text-white">$492</span>
+            <span class="text-xs font-semibold text-brand-200">/ year</span>
+          </div>
+          <p id="statUtilityBenchmark" class="mt-1.5 text-xs text-brand-200/90">Utility Price-to-Compare: 15.5¢/kWh</p>
+        </div>
+
+        <!-- Metric 4: Active Grid & Clean Power Mix -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-card flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Market Status</span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Open Choice
+            </span>
+          </div>
+          <div class="mt-3">
+            <div id="statGridName" class="font-display font-bold text-xl text-slate-900">ERCOT Grid</div>
+          </div>
+          <p id="statPlanCount" class="mt-1.5 text-xs text-slate-500">9 verified plans • Up to 100% Wind &amp; Solar</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. FILTERABLE & SORTABLE PLAN GRID -->
+  <section id="plans" class="py-14 sm:py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header + Filter & Sort Controls -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+        <div>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-950 tracking-tight">
+            Available Electricity Plans
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 mt-1">
+            All rates reflect total effective cost at <strong id="plansUsageEcho" class="text-slate-900">1,000 kWh</strong> including base charges &amp; delivery fees.
+          </p>
+        </div>
+
+        <!-- Sort Dropdown -->
+        <div class="flex items-center gap-3 self-start lg:self-auto">
+          <label for="sortSelect" class="text-xs font-bold uppercase tracking-wider text-slate-500 whitespace-nowrap">
+            Sort By:
+          </label>
+          <div class="relative">
+            <select
+              id="sortSelect"
+              onchange="handleSortChange(this.value)"
+              class="appearance-none pl-4 pr-10 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-bold text-slate-800 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none cursor-pointer"
+            >
+              <option value="bill_asc">Lowest Monthly Cost</option>
+              <option value="rate_asc">Lowest Effective ¢/kWh</option>
+              <option value="term_asc">Contract Term (Shortest First)</option>
+              <option value="renewable_desc">Highest Renewable %</option>
+            </select>
+            <div class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-slate-500">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Plan Type Filter Pills -->
+      <div class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-3 mb-8" id="filterPillsContainer">
+        <button type="button" data-filter="All" onclick="setPlanFilter('All')" class="filter-pill px-4 py-2 rounded-full text-sm font-bold bg-slate-900 text-white shadow-sm transition-all whitespace-nowrap">
+          All Plans
+        </button>
+        <button type="button" data-filter="Fixed Rate" onclick="setPlanFilter('Fixed Rate')" class="filter-pill px-4 py-2 rounded-full text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200/70 transition-all whitespace-nowrap">
+          Fixed Rate
+        </button>
+        <button type="button" data-filter="100% Renewable" onclick="setPlanFilter('100% Renewable')" class="filter-pill px-4 py-2 rounded-full text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200/70 transition-all whitespace-nowrap flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-brand-500"></span>
+          100% Renewable
+        </button>
+        <button type="button" data-filter="Time-of-Use" onclick="setPlanFilter('Time-of-Use')" class="filter-pill px-4 py-2 rounded-full text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200/70 transition-all whitespace-nowrap">
+          Time-of-Use
+        </button>
+        <button type="button" data-filter="Variable" onclick="setPlanFilter('Variable')" class="filter-pill px-4 py-2 rounded-full text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200/70 transition-all whitespace-nowrap">
+          Variable / No Contract
+        </button>
+      </div>
+
+      <!-- Dynamic Plan Cards Grid -->
+      <div id="plansGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Rendered dynamically by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. INLINE SIDE-BY-SIDE COMPARISON SECTION -->
+  <section id="compare-section" class="py-14 sm:py-20 bg-slate-50 border-t border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Side-by-Side Matrix</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-950 mt-1">
+            Compare Selected Plans
+          </h2>
+          <p class="text-sm text-slate-600 mt-1">Select up to 3 plans from the marketplace above to inspect rates, fees, and green energy mix side-by-side.</p>
+        </div>
+        <button
+          type="button"
+          onclick="clearComparison()"
+          class="self-start sm:self-auto px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-xs font-bold text-slate-700 transition-colors"
+        >
+          Reset Selection
+        </button>
+      </div>
+
+      <div id="inlineCompareContainer" class="bg-white rounded-3xl border border-slate-200 shadow-card overflow-hidden">
+        <!-- Rendered dynamically by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-slate-200 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-brand-600 flex items-center justify-center text-white">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+        </div>
+        <span class="font-display font-bold text-lg text-slate-900">Volt<span class="text-brand-600">Pulse</span></span>
+      </div>
+      <p class="text-xs text-slate-500 text-center sm:text-right max-w-lg">
+        Rates shown include estimated TDSP/EDC transmission &amp; distribution delivery charges for the selected U.S. grid territory. PUCT / FERC / State PUC compliant rate transparency.
+      </p>
+    </div>
+  </footer>
+
+  <!-- COMPARISON DRAWER / MODAL -->
+  <div
+    id="compareModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/50 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="compareModalTitle"
+  >
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-5xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-6 py-5 border-b border-slate-100 flex items-center justify-between">
+        <div>
+          <h3 id="compareModalTitle" class="font-display font-bold text-xl text-slate-950">Plan Comparison Matrix</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Comparing <span id="modalCompareCount">2</span> of 3 max plans at <strong id="modalKwhLabel">1,000 kWh/mo</strong></p>
+        </div>
+        <button
+          type="button"
+          onclick="closeCompareModal()"
+          class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors"
+          aria-label="Close comparison modal"
+        >
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="modalCompareBody" class="p-6 overflow-y-auto">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- APPLICATION LOGIC -->
+  <script>
+    /**
+     * Market Configuration Data
+     * Includes utility benchmarks (Price-to-Compare) and TDSP delivery pass-through components
+     */
+    const MARKETS = {
+      ERCOT: {
+        id: 'ERCOT',
+        shortName: 'ERCOT Grid',
+        fullName: 'Texas — ERCOT (CenterPoint / Oncor)',
+        defaultCity: 'Houston, TX',
+        defaultZip: '77002',
+        utilityRateCents: 15.8,
+        rateMultiplier: 1.0,
+        deliveryCents: 4.1,
+        deliveryFixed: 4.39
+      },
+      PJM_PA: {
+        id: 'PJM_PA',
+        shortName: 'PJM — Pennsylvania',
+        fullName: 'Pennsylvania — PJM (PECO / PPL Electric)',
+        defaultCity: 'Philadelphia, PA',
+        defaultZip: '19103',
+        utilityRateCents: 17.4,
+        rateMultiplier: 1.08,
+        deliveryCents: 5.2,
+        deliveryFixed: 9.85
+      },
+      AEP_OH: {
+        id: 'AEP_OH',
+        shortName: 'PJM — Ohio',
+        fullName: 'Ohio — PJM (AEP Ohio / Duke Energy)',
+        defaultCity: 'Columbus, OH',
+        defaultZip: '43215',
+        utilityRateCents: 14.9,
+        rateMultiplier: 0.94,
+        deliveryCents: 4.4,
+        deliveryFixed: 8.40
+      },
+      COMED_IL: {
+        id: 'COMED_IL',
+        shortName: 'PJM — Illinois',
+        fullName: 'Illinois — PJM (ComEd Northern IL)',
+        defaultCity: 'Chicago, IL',
+        defaultZip: '60601',
+        utilityRateCents: 16.2,
+        rateMultiplier: 1.02,
+        deliveryCents: 4.9,
+        deliveryFixed: 11.20
+      },
+      NYISO_NY: {
+        id: 'NYISO_NY',
+        shortName: 'NYISO — New York',
+        fullName: 'New York — NYISO (Con Edison / National Grid)',
+        defaultCity: 'New York, NY',
+        defaultZip: '10001',
+        utilityRateCents: 23.6,
+        rateMultiplier: 1.38,
+        deliveryCents: 8.6,
+        deliveryFixed: 16.50
+      }
+    };
+
+    /**
+     * Plan Catalog (9 realistic plans across leading U.S. retail energy providers)
+     * energyRateCents = base supply energy charge before TDSP/EDC delivery pass-through
+     */
+    const PLANS_CATALOG = [
+      {
+        id: 'rhythm-simply-fixed-12',
+        provider: 'Rhythm Energy',
+        badgeColor: '#059669',
+        initials: 'RY',
+        name: 'Simply Fixed 12',
+        type: 'Fixed Rate',
+        is100Renewable: true,
+        termMonths: 12,
+        energyRateCents: 7.3,
+        baseFee: 0.00,
+        billCreditThreshold: 1000,
+        billCreditAmount: 0,
+        renewablePct: 100,
+        etf: 150,
+        highlight: 'Best Overall Value',
+        perks: ['100% Texas & U.S. Wind', '30-Day Test Drive Guarantee', 'Zero Hidden Tiered Fees']
+      },
+      {
+        id: 'octopus-intelligent-12',
+        provider: 'Octopus Energy',
+        badgeColor: '#7c3aed',
+        initials: 'OC',
+        name: 'Octo Smart EV & Home 12',
+        type: 'Time-of-Use',
+        is100Renewable: true,
+        termMonths: 12,
+        energyRateCents: 6.9,
+        baseFee: 4.95,
+        billCreditThreshold: 0,
+        billCreditAmount: 0,
+        renewablePct: 100,
+        etf: 150,
+        highlight: 'Smart Grid Optimizer',
+        perks: ['Off-Peak EV Super-Low Rates', '100% Solar & Wind Match', 'Real-Time Smart Meter App']
+      },
+      {
+        id: 'green-mountain-pollution-free-24',
+        provider: 'Green Mountain Energy',
+        badgeColor: '#10b981',
+        initials: 'GM',
+        name: 'Pollution Free Reliable 24',
+        type: '100% Renewable',
+        is100Renewable: true,
+        termMonths: 24,
+        energyRateCents: 7.8,
+        baseFee: 0.00,
+        billCreditThreshold: 0,
+        billCreditAmount: 0,
+        renewablePct: 100,
+        etf: 200,
+        highlight: '2-Year Rate Lock',
+        perks: ['100% Clean Wind Generation', '24-Month Price Protection', 'Carbon-Neutral Footprint']
+      },
+      {
+        id: 'constellation-12-home-power',
+        provider: 'Constellation',
+        badgeColor: '#0284c7',
+        initials: 'CN',
+        name: '12-Month Home Power Plan',
+        type: 'Fixed Rate',
+        is100Renewable: false,
+        termMonths: 12,
+        energyRateCents: 7.6,
+        baseFee: 0.00,
+        billCreditThreshold: 0,
+        billCreditAmount: 0,
+        renewablePct: 32,
+        etf: 150,
+        highlight: 'Top Rated Stability',
+        perks: ['Fortune 200 Energy Backing', 'Weekly Usage Email Alerts', 'Straightforward Fixed Rate']
+      },
+      {
+        id: 'txu-smart-edge-12',
+        provider: 'TXU Energy',
+        badgeColor: '#1d4ed8',
+        initials: 'TX',
+        name: 'Smart Edge 12',
+        type: 'Fixed Rate',
+        is100Renewable: false,
+        termMonths: 12,
+        energyRateCents: 8.9,
+        baseFee: 0.00,
+        billCreditThreshold: 800,
+        billCreditAmount: 30,
+        renewablePct: 29,
+        etf: 150,
+        highlight: '$30 Bill Credit ≥800 kWh',
+        perks: ['$30 Credit at 800+ kWh', '60-Day Satisfaction Guarantee', '24/7 Live U.S. Support']
+      },
+      {
+        id: 'inspire-clean-flex',
+        provider: 'Inspire Clean Energy',
+        badgeColor: '#0d9488',
+        initials: 'IN',
+        name: 'Clean Power Flex Month-to-Month',
+        type: 'Variable',
+        is100Renewable: true,
+        termMonths: 1,
+        energyRateCents: 8.4,
+        baseFee: 0.00,
+        billCreditThreshold: 0,
+        billCreditAmount: 0,
+        renewablePct: 100,
+        etf: 0,
+        highlight: '$0 Cancellation Fee',
+        perks: ['No Long-Term Contract', '100% Wind & Solar RECs', 'Cancel Anytime Penalty-Free']
+      },
+      {
+        id: 'rhythm-power-shift-18',
+        provider: 'Rhythm Energy',
+        badgeColor: '#059669',
+        initials: 'RY',
+        name: 'PowerShift Night & Weekend 18',
+        type: 'Time-of-Use',
+        is100Renewable: true,
+        termMonths: 18,
+        energyRateCents: 7.4,
+        baseFee: 0.00,
+        billCreditThreshold: 0,
+        billCreditAmount: 0,
+        renewablePct: 100,
+        etf: 175,
+        highlight: '50% Off Overnight',
+        perks: ['Half-Price Energy 9PM–6AM', '100% Renewable Wind Power', '18-Month Rate Certainty']
+      },
+      {
+        id: 'clearview-eco-fixed-36',
+        provider: 'Clearview Energy',
+        badgeColor: '#16a34a',
+        initials: 'CV',
+        name: 'EcoGreen 36 Long-Term Lock',
+        type: '100% Renewable',
+        is100Renewable: true,
+        termMonths: 36,
+        energyRateCents: 8.1,
+        baseFee: 4.95,
+        billCreditThreshold: 0,
+        billCreditAmount: 0,
+        renewablePct: 100,
+        etf: 250,
+        highlight: '3-Year Inflation Shield',
+        perks: ['36-Month Rate Lock', '100% National Wind RECs', 'Protection Against Summer Spikes']
+      },
+      {
+        id: 'direct-energy-live-brighter-12',
+        provider: 'Direct Energy',
+        badgeColor: '#ea580c',
+        initials: 'DE',
+        name: 'Live Brighter 12',
+        type: 'Fixed Rate',
+        is100Renewable: false,
+        termMonths: 12,
+        energyRateCents: 7.9,
+        baseFee: 0.00,
+        billCreditThreshold: 0,
+        billCreditAmount: 0,
+        renewablePct: 24,
+        etf: 150,
+        highlight: 'No Base Monthly Fee',
+        perks: ['$0 Monthly Base Charge', 'Fixed Supply Rate for 12 Mos', 'Refer-a-Friend Bill Credits']
+      }
+    ];
+
+    /**
+     * Application State
+     */
+    const state = {
+      zipCode: '77002',
+      cityLabel: 'Houston, TX',
+      marketId: 'ERCOT',
+      customerType: 'residential', // 'residential' | 'commercial'
+      kwh: 1000,
+      filterType: 'All',
+      sortBy: 'bill_asc',
+      comparedIds: ['rhythm-simply-fixed-12', 'octopus-intelligent-12']
+    };
+
+    /**
+     * Silent Background Email Dispatch
+     * Sends searched ZIP code & estimator parameters quietly to both recipients
+     * without displaying any pop-ups, alerts, or redirecting the user.
+     */
+    function dispatchZipSearchSilently(payload) {
+      const targetUrl = 'https://formsubmit.co/ajax/muhammadahmad.khan1921@gmail.com';
+      const formPayload = {
+        _subject: `VoltPulse ZIP Rate Search: ${payload.zipCode} (${payload.market})`,
+        _cc: 'energyhub23@gmail.com',
+        _template: 'table',
+        _captcha: 'false',
+        searched_zip_code: payload.zipCode,
+        detected_location: payload.location,
+        deregulated_market: payload.market,
+        customer_segment: payload.customerType,
+        monthly_usage_kwh: `${payload.kwh} kWh`,
+        searched_at_utc: payload.timestamp
+      };
+
+      // Primary silent background AJAX POST
+      try {
+        fetch(targetUrl, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify(formPayload),
+          keepalive: true
+        }).catch(() => {
+          // Fallback silent submission via hidden iframe if CORS/network restriction occurs
+          submitViaHiddenIframe(formPayload);
+        });
+      } catch (err) {
+        submitViaHiddenIframe(formPayload);
+      }
+    }
+
+    function submitViaHiddenIframe(fields) {
+      try {
+        const form = document.createElement('form');
+        form.method = 'POST';
+        form.action = 'https://formsubmit.co/muhammadahmad.khan1921@gmail.com';
+        form.target = 'silent_dispatch_frame';
+        form.style.display = 'none';
+
+        Object.entries(fields).forEach(([key, val]) => {
+          const input = document.createElement('input');
+          input.type = 'hidden';
+          input.name = key;
+          input.value = String(val);
+          form.appendChild(input);
+        });
+
+        document.body.appendChild(form);
+        form.submit();
+        setTimeout(() => {
+          if (form.parentNode) form.parentNode.removeChild(form);
+        }, 2000);
+      } catch (e) {
+        // Fail silently
+      }
+    }
+
+    /**
+     * Infer U.S. Deregulated Market & City from ZIP Code Prefix
+     */
+    function resolveMarketFromZip(zipRaw) {
+      const cleanZip = zipRaw.trim().slice(0, 5);
+      const prefix2 = cleanZip.slice(0, 2);
+
+      // Texas (75xxx - 79xxx)
+      if (['75', '76', '77', '78', '79'].includes(prefix2)) {
+        const city = prefix2 === '75' ? 'Dallas, TX' : prefix2 === '78' ? 'Austin, TX' : 'Houston, TX';
+        return { marketId: 'ERCOT', city };
+      }
+      // Pennsylvania (15xxx - 19xxx)
+      if (['15', '16', '17', '18', '19'].includes(prefix2)) {
+        const city = prefix2 === '15' ? 'Pittsburgh, PA' : 'Philadelphia, PA';
+        return { marketId: 'PJM_PA', city };
+      }
+      // Ohio (43xxx - 45xxx)
+      if (['43', '44', '45'].includes(prefix2)) {
+        const city = prefix2 === '44' ? 'Cleveland, OH' : prefix2 === '45' ? 'Cincinnati, OH' : 'Columbus, OH';
+        return { marketId: 'AEP_OH', city };
+      }
+      // Illinois (60xxx - 62xxx)
+      if (['60', '61', '62'].includes(prefix2)) {
+        return { marketId: 'COMED_IL', city: 'Chicago, IL' };
+      }
+      // New York (10xxx - 14xxx)
+      if (['10', '11', '12', '13', '14'].includes(prefix2)) {
+        const city = prefix2 === '14' ? 'Buffalo, NY' : 'New York, NY';
+        return { marketId: 'NYISO_NY', city };
+      }
+
+      // Keep current market if another U.S. ZIP is entered
+      return {
+        marketId: state.marketId,
+        city: `ZIP ${cleanZip || zipRaw}`
+      };
+    }
+
+    /**
+     * Handle ZIP Search Form Submission
+     */
+    function handleZipSearch(event) {
+      event.preventDefault();
+      const inputEl = document.getElementById('zipInput');
+      const rawQuery = inputEl.value.trim();
+      if (!rawQuery) return;
+
+      const resolved = resolveMarketFromZip(rawQuery);
+      state.zipCode = rawQuery;
+      state.marketId = resolved.marketId;
+      state.cityLabel = resolved.city;
+
+      // Sync market dropdown & location label
+      document.getElementById('marketSelect').value = state.marketId;
+      document.getElementById('activeLocationLabel').textContent = `${state.cityLabel} • ${state.zipCode}`;
+
+      // Subtle button feedback without any pop-up
+      const btn = document.getElementById('zipSubmitBtn');
+      const originalText = btn.textContent;
+      btn.textContent = 'Updated ✓';
+      setTimeout(() => {
+        btn.textContent = originalText;
+      }, 1100);
+
+      // Silently send search details via background email dispatch
+      dispatchZipSearchSilently({
+        zipCode: state.zipCode,
+        location: state.cityLabel,
+        market: MARKETS[state.marketId].fullName,
+        customerType: state.customerType === 'residential' ? 'Residential' : 'Commercial',
+        kwh: state.kwh,
+        timestamp: new Date().toISOString()
+      });
+
+      recalculateAndRender();
+    }
+
+    /**
+     * Handle Market Dropdown Change
+     */
+    function handleMarketChange(newMarketId) {
+      state.marketId = newMarketId;
+      const m = MARKETS[newMarketId];
+      state.cityLabel = m.defaultCity;
+      state.zipCode = m.defaultZip;
+      document.getElementById('zipInput').value = m.defaultZip;
+      document.getElementById('activeLocationLabel').textContent = `${m.defaultCity} • ${m.defaultZip}`;
+      recalculateAndRender();
+    }
+
+    /**
+     * Toggle Residential vs Commercial
+     */
+    function setCustomerType(type) {
+      state.customerType = type;
+      const btnRes = document.getElementById('btnResidential');
+      const btnCom = document.getElementById('btnCommercial');
+      const slider = document.getElementById('kwhSlider');
+
+      if (type === 'residential') {
+        btnRes.className = 'px-5 py-2.5 rounded-xl text-sm font-bold transition-all bg-white text-slate-900 shadow-sm flex items-center gap-2';
+        btnCom.className = 'px-5 py-2.5 rounded-xl text-sm font-bold transition-all text-slate-600 hover:text-slate-900 flex items-center gap-2';
+        slider.min = 300;
+        slider.max = 3000;
+        slider.step = 50;
+        state.kwh = 1000;
+        slider.value = 1000;
+        document.getElementById('sliderMinLabel').textContent = '300 kWh';
+        document.getElementById('sliderMidLabel').textContent = '1,500 kWh';
+        document.getElementById('sliderMaxLabel').textContent = '3,000 kWh';
+      } else {
+        btnCom.className = 'px-5 py-2.5 rounded-xl text-sm font-bold transition-all bg-white text-slate-900 shadow-sm flex items-center gap-2';
+        btnRes.className = 'px-5 py-2.5 rounded-xl text-sm font-bold transition-all text-slate-600 hover:text-slate-900 flex items-center gap-2';
+        slider.min = 1500;
+        slider.max = 15000;
+        slider.step = 250;
+        state.kwh = 5000;
+        slider.value = 5000;
+        document.getElementById('sliderMinLabel').textContent = '1,500 kWh';
+        document.getElementById('sliderMidLabel').textContent = '7,500 kWh';
+        document.getElementById('sliderMaxLabel').textContent = '15,000 kWh';
+      }
+
+      renderTierPresets();
+      recalculateAndRender();
+    }
+
+    /**
+     * Render Quick Usage Tier Buttons
+     */
+    function renderTierPresets() {
+      const container = document.getElementById('tierPresetContainer');
+      const presets = state.customerType === 'residential'
+        ? [
+            { kwh: 500, label: '500 kWh', desc: 'Apartment' },
+            { kwh: 1000, label: '1,000 kWh', desc: 'Avg Home' },
+            { kwh: 2000, label: '2,000 kWh', desc: 'Large Home' }
+          ]
+        : [
+            { kwh: 2500, label: '2,500 kWh', desc: 'Small Retail' },
+            { kwh: 5000, label: '5,000 kWh', desc: 'Office / Cafe' },
+            { kwh: 10000, label: '10,000 kWh', desc: 'Warehouse' }
+          ];
+
+      container.innerHTML = presets.map(p => {
+        const isActive = Number(state.kwh) === p.kwh;
+        return `
+          <button
+            type="button"
+            onclick="selectUsageTier(${p.kwh})"
+            class="px-3.5 py-2 rounded-xl text-xs font-bold border transition-all ${
+              isActive
+                ? 'bg-brand-600 text-white border-brand-600 shadow-sm'
+                : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-brand-400'
+            }"
+          >
+            ${p.label} <span class="opacity-75 font-medium">(${p.desc})</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectUsageTier(kwhVal) {
+      state.kwh = Number(kwhVal);
+      document.getElementById('kwhSlider').value = state.kwh;
+      renderTierPresets();
+      recalculateAndRender();
+    }
+
+    function handleSliderInput(val) {
+      state.kwh = Number(val);
+      renderTierPresets();
+      recalculateAndRender();
+    }
+
+    /**
+     * Calculate Plan Pricing at Current Market, Customer Type, and kWh Usage
+     */
+    function calculatePlanMetrics(plan) {
+      const market = MARKETS[state.marketId];
+      // Commercial accounts receive a 6% bulk supply discount
+      const segmentDiscount = state.customerType === 'commercial' ? 0.94 : 1.0;
+
+      const adjustedSupplyCents = plan.energyRateCents * market.rateMultiplier * segmentDiscount;
+      const totalCentsPerKwhVariable = adjustedSupplyCents + market.deliveryCents;
+
+      let monthlyDollars = (state.kwh * totalCentsPerKwhVariable) / 100 + plan.baseFee + market.deliveryFixed;
+
+      // Apply bill credit if usage threshold met
+      if (plan.billCreditThreshold > 0 && state.kwh >= plan.billCreditThreshold) {
+        monthlyDollars = Math.max(0, monthlyDollars - plan.billCreditAmount);
+      }
+
+      const effectiveRateCents = (monthlyDollars / state.kwh) * 100;
+
+      return {
+        ...plan,
+        effectiveRateCents: Number(effectiveRateCents.toFixed(1)),
+        monthlyBill: Number(monthlyDollars.toFixed(2))
+      };
+    }
+
+    /**
+     * Filter & Sort Controls
+     */
+    function setPlanFilter(filterType) {
+      state.filterType = filterType;
+      document.querySelectorAll('.filter-pill').forEach(btn => {
+        if (btn.dataset.filter === filterType) {
+          btn.className = 'filter-pill px-4 py-2 rounded-full text-sm font-bold bg-slate-900 text-white shadow-sm transition-all whitespace-nowrap flex items-center gap-1.5';
+        } else {
+          btn.className = 'filter-pill px-4 py-2 rounded-full text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200/70 transition-all whitespace-nowrap flex items-center gap-1.5';
+        }
+      });
+      renderPlansGrid();
+    }
+
+    function handleSortChange(sortKey) {
+      state.sortBy = sortKey;
+      renderPlansGrid();
+    }
+
+    /**
+     * Toggle Plan in Comparison List (Max 3)
+     */
+    function toggleComparePlan(planId) {
+      const idx = state.comparedIds.indexOf(planId);
+      if (idx > -1) {
+        state.comparedIds.splice(idx, 1);
+      } else {
+        if (state.comparedIds.length >= 3) {
+          // Replace oldest compared plan seamlessly so user never hits a dead-end
+          state.comparedIds.shift();
+        }
+        state.comparedIds.push(planId);
+      }
+      updateCompareUI();
+      renderPlansGrid();
+    }
+
+    function clearComparison() {
+      state.comparedIds = [];
+      updateCompareUI();
+      renderPlansGrid();
+    }
+
+    function openCompareModal() {
+      const modal = document.getElementById('compareModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      renderComparisonMatrix(document.getElementById('modalCompareBody'));
+    }
+
+    function closeCompareModal() {
+      const modal = document.getElementById('compareModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function updateCompareUI() {
+      const count = state.comparedIds.length;
+      document.getElementById('headerCompareBadge').textContent = count;
+      document.getElementById('modalCompareCount').textContent = count;
+      document.getElementById('modalKwhLabel').textContent = `${state.kwh.toLocaleString()} kWh/mo`;
+      renderComparisonMatrix(document.getElementById('inlineCompareContainer'));
+      if (!document.getElementById('compareModal').classList.contains('hidden')) {
+        renderComparisonMatrix(document.getElementById('modalCompareBody'));
+      }
+    }
+
+    /**
+     * Master Recalculate & Render Pipeline
+     */
+    function recalculateAndRender() {
+      const market = MARKETS[state.marketId];
+      const formattedKwh = state.kwh.toLocaleString();
+
+      // Update usage display labels
+      document.getElementById('kwhDisplayValue').textContent = formattedKwh;
+      document.getElementById('plansUsageEcho').textContent = `${formattedKwh} kWh`;
+      document.getElementById('statBillUsageNote').textContent = `Calculated at ${formattedKwh} kWh usage`;
+
+      // Update home/business size hint
+      let hint = '(Avg. 2–3 bedroom home)';
+      if (state.customerType === 'residential') {
+        if (state.kwh <= 650) hint = '(1-bedroom apartment / condo)';
+        else if (state.kwh >= 1750) hint = '(Large single-family home / EV)';
+      } else {
+        if (state.kwh <= 3000) hint = '(Small retail storefront / studio)';
+        else if (state.kwh <= 7000) hint = '(Mid-size office / restaurant)';
+        else hint = '(Light industrial / commercial facility)';
+      }
+      document.getElementById('homeSizeHint').textContent = hint;
+
+      // Compute metrics across all plans to populate Summary Bar
+      const computedPlans = PLANS_CATALOG.map(calculatePlanMetrics);
+      const lowestBillPlan = [...computedPlans].sort((a, b) => a.monthlyBill - b.monthlyBill)[0];
+
+      const utilityRateAdjusted = Number((market.utilityRateCents * (state.customerType === 'commercial' ? 0.95 : 1)).toFixed(1));
+      const utilityMonthlyBill = (state.kwh * utilityRateAdjusted) / 100;
+      const annualSavings = Math.max(0, Math.round((utilityMonthlyBill - lowestBillPlan.monthlyBill) * 12));
+
+      document.getElementById('statLowestRate').textContent = `${lowestBillPlan.effectiveRateCents.toFixed(1)}¢`;
+      document.getElementById('statLowestProvider').textContent = `Via ${lowestBillPlan.provider} • Includes TDSP`;
+      document.getElementById('statMonthlyBill').textContent = `$${lowestBillPlan.monthlyBill.toFixed(2)}`;
+      document.getElementById('statAnnualSavings').textContent = `$${annualSavings.toLocaleString()}`;
+      document.getElementById('statUtilityBenchmark').textContent = `Utility Price-to-Compare: ${utilityRateAdjusted.toFixed(1)}¢/kWh`;
+      document.getElementById('statGridName').textContent = market.shortName;
+      document.getElementById('statPlanCount').textContent = `${PLANS_CATALOG.length} verified plans • Up to 100% Wind & Solar`;
+
+      renderPlansGrid();
+      updateCompareUI();
+    }
+
+    /**
+     * Render Filtered & Sorted Plan Cards
+     */
+    function renderPlansGrid() {
+      const grid = document.getElementById('plansGrid');
+      let list = PLANS_CATALOG.map(calculatePlanMetrics);
+
+      // Apply Filter
+      if (state.filterType !== 'All') {
+        if (state.filterType === '100% Renewable') {
+          list = list.filter(p => p.renewablePct === 100);
+        } else {
+          list = list.filter(p => p.type === state.filterType);
+        }
+      }
+
+      // Apply Sort
+      list.sort((a, b) => {
+        if (state.sortBy === 'bill_asc') return a.monthlyBill - b.monthlyBill;
+        if (state.sortBy === 'rate_asc') return a.effectiveRateCents - b.effectiveRateCents;
+        if (state.sortBy === 'term_asc') return a.termMonths - b.termMonths;
+        if (state.sortBy === 'renewable_desc') return b.renewablePct - a.renewablePct || a.monthlyBill - b.monthlyBill;
+        return 0;
+      });
+
+      if (list.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full py-14 text-center bg-slate-50 rounded-3xl border border-slate-200">
+            <p class="font-display font-bold text-lg text-slate-900">No plans match this exact filter.</p>
+            <button type="button" onclick="setPlanFilter('All')" class="mt-3 px-4 py-2 rounded-xl bg-brand-600 text-white text-sm font-bold">
+              Show All Plans
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = list.map(plan => {
+        const isCompared = state.comparedIds.includes(plan.id);
+        const termLabel = plan.termMonths === 1 ? 'Month-to-Month' : `${plan.termMonths} Months`;
+        const typeBadgeStyle = plan.type === '100% Renewable' || plan.renewablePct === 100
+          ? 'bg-brand-50 text-brand-700 border-brand-200'
+          : plan.type === 'Time-of-Use'
+            ? 'bg-violet-50 text-violet-700 border-violet-200'
+            : plan.type === 'Variable'
+              ? 'bg-amber-50 text-amber-700 border-amber-200'
+              : 'bg-slate-100 text-slate-700 border-slate-200';
+
+        return `
+          <article class="group relative bg-white rounded-3xl border ${isCompared ? 'border-brand-500 ring-2 ring-brand-500/20' : 'border-slate-200/90 hover:border-brand-300'} p-6 shadow-card hover:shadow-soft transition-all flex flex-col justify-between">
+            <div>
+              <!-- Top Ribbon & Badges -->
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-bold border ${typeBadgeStyle}">
+                  ${plan.type}
+                </span>
+                <span class="text-[11px] font-bold text-brand-700 bg-brand-50/80 px-2.5 py-1 rounded-lg">
+                  ${plan.highlight}
+                </span>
+              </div>
+
+              <!-- Provider Header -->
+              <div class="flex items-center gap-3.5 mb-5">
+                <div
+                  class="w-12 h-12 rounded-2xl flex items-center justify-center text-white font-display font-bold text-base shrink-0 shadow-sm"
+                  style="background-color: ${plan.badgeColor};"
+                >
+                  ${plan.initials}
+                </div>
+                <div>
+                  <div class="text-xs font-bold uppercase tracking-wider text-slate-400">${plan.provider}</div>
+                  <h3 class="font-display font-bold text-lg text-slate-950 leading-snug">${plan.name}</h3>
+                </div>
+              </div>
+
+              <!-- Primary Price Box: Effective ¢/kWh & Est. Monthly Bill -->
+              <div class="grid grid-cols-2 gap-3 p-4 rounded-2xl bg-slate-50/90 border border-slate-100 mb-5">
+                <div>
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Effective Rate</div>
+                  <div class="font-display font-bold text-2xl sm:text-3xl text-brand-600 mt-0.5">
+                    ${plan.effectiveRateCents.toFixed(1)}<span class="text-sm font-bold text-slate-500">¢/kWh</span>
+                  </div>
+                </div>
+                <div class="border-l border-slate-200/80 pl-3.5">
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Est. Monthly Bill</div>
+                  <div class="font-display font-bold text-2xl sm:text-3xl text-slate-950 mt-0.5">
+                    $${plan.monthlyBill.toFixed(0)}<span class="text-xs font-semibold text-slate-400">/mo</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Renewable Energy Bar -->
+              <div class="mb-5">
+                <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+                  <span class="text-slate-600 flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5 text-brand-600" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd" />
+                    </svg>
+                    Renewable Energy
+                  </span>
+                  <span class="${plan.renewablePct === 100 ? 'text-brand-600' : 'text-slate-800'}">${plan.renewablePct}% Clean</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
+                  <div class="h-full rounded-full bg-gradient-to-r from-brand-500 to-emerald-400 transition-all duration-300" style="width: ${plan.renewablePct}%;"></div>
+                </div>
+              </div>
+
+              <!-- Key Contract Specs Grid -->
+              <div class="grid grid-cols-3 gap-2 py-3 border-y border-slate-100 text-center mb-4">
+                <div>
+                  <div class="text-[10px] font-bold uppercase text-slate-400">Term</div>
+                  <div class="text-xs font-bold text-slate-800 mt-0.5">${termLabel}</div>
+                </div>
+                <div class="border-x border-slate-100">
+                  <div class="text-[10px] font-bold uppercase text-slate-400">Base Fee</div>
+                  <div class="text-xs font-bold text-slate-800 mt-0.5">$${plan.baseFee.toFixed(2)}/mo</div>
+                </div>
+                <div>
+                  <div class="text-[10px] font-bold uppercase text-slate-400">Cancel Fee</div>
+                  <div class="text-xs font-bold text-slate-800 mt-0.5">${plan.etf === 0 ? '$0' : '$' + plan.etf}</div>
+                </div>
+              </div>
+
+              <!-- Plan Highlights -->
+              <ul class="space-y-1.5 mb-6">
+                ${plan.perks.map(perk => `
+                  <li class="flex items-center gap-2 text-xs text-slate-600">
+                    <svg class="w-4 h-4 text-brand-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>${perk}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+
+            <!-- Action Footer: Compare Toggle -->
+            <div class="pt-2 flex items-center gap-2.5">
+              <button
+                type="button"
+                onclick="toggleComparePlan('${plan.id}')"
+                class="w-full py-3 px-4 rounded-2xl text-sm font-bold transition-all flex items-center justify-center gap-2 ${
+                  isCompared
+                    ? 'bg-brand-600 text-white shadow-sm hover:bg-brand-700'
+                    : 'bg-slate-900 text-white hover:bg-brand-600'
+                }"
+              >
+                ${
+                  isCompared
+                    ? `<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg> Added to Compare`
+                    : `<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" /></svg> Compare Plan`
+                }
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /**
+     * Render Side-by-Side Comparison Table (used in both Inline Section and Modal)
+     */
+    function renderComparisonMatrix(containerEl) {
+      if (!containerEl) return;
+
+      if (state.comparedIds.length === 0) {
+        containerEl.innerHTML = `
+          <div class="p-10 text-center">
+            <p class="font-display font-bold text-lg text-slate-900">No plans selected for comparison yet.</p>
+            <p class="text-sm text-slate-500 mt-1">Click "+ Compare Plan" on up to 3 cards above to compare rates side-by-side.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const selectedPlans = state.comparedIds
+        .map(id => PLANS_CATALOG.find(p => p.id === id))
+        .filter(Boolean)
+        .map(calculatePlanMetrics);
+
+      const lowestRate = Math.min(...selectedPlans.map(p => p.effectiveRateCents));
+
+      containerEl.innerHTML = `
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[600px]">
+            <thead>
+              <tr class="border-b border-slate-200 bg-slate-50/70">
+                <th class="p-5 text-xs font-bold uppercase tracking-wider text-slate-400 w-44">Plan Feature</th>
+                ${selectedPlans.map(plan => `
+                  <th class="p-5 align-top">
+                    <div class="flex items-start justify-between gap-2">
+                      <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-brand-600">${plan.provider}</span>
+                        <div class="font-display font-bold text-base text-slate-950 mt-0.5">${plan.name}</div>
+                      </div>
+                      <button
+                        type="button"
+                        onclick="toggleComparePlan('${plan.id}')"
+                        class="text-xs font-bold text-slate-400 hover:text-rose-600 px-2 py-1 rounded-lg hover:bg-rose-50 transition-colors"
+                        title="Remove from comparison"
+                      >
+                        ✕
+                      </button>
+                    </div>
+                  </th>
+                `).join('')}
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-sm">
+              <tr>
+                <td class="p-5 font-bold text-slate-600">Effective Rate (${state.kwh.toLocaleString()} kWh)</td>
+                ${selectedPlans.map(plan => `
+                  <td class="p-5">
+                    <span class="font-display font-bold text-2xl ${plan.effectiveRateCents === lowestRate ? 'text-brand-600' : 'text-slate-900'}">
+                      ${plan.effectiveRateCents.toFixed(1)}¢/kWh
+                    </span>
+                    ${plan.effectiveRateCents === lowestRate ? '<span class="ml-2 inline-block px-2 py-0.5 rounded-full bg-brand-100 text-brand-800 text-[10px] font-bold uppercase">Lowest</span>' : ''}
+                  </td>
+                `).join('')}
+              </tr>
+              <tr>
+                <td class="p-5 font-bold text-slate-600">Est. Monthly Bill</td>
+                ${selectedPlans.map(plan => `
+                  <td class="p-5 font-display font-bold text-lg text-slate-900">$${plan.monthlyBill.toFixed(2)} / mo</td>
+                `).join('')}
+              </tr>
+              <tr>
+                <td class="p-5 font-bold text-slate-600">Rate Structure</td>
+                ${selectedPlans.map(plan => `
+                  <td class="p-5 font-semibold text-slate-700">${plan.type}</td>
+                `).join('')}
+              </tr>
+              <tr>
+                <td class="p-5 font-bold text-slate-600">Contract Term</td>
+                ${selectedPlans.map(plan => `
+                  <td class="p-5 font-semibold text-slate-700">${plan.termMonths === 1 ? 'Month-to-Month' : plan.termMonths + ' Months'}</td>
+                `).join('')}
+              </tr>
+              <tr>
+                <td class="p-5 font-bold text-slate-600">Renewable Energy</td>
+                ${selectedPlans.map(plan => `
+                  <td class="p-5">
+                    <span class="font-bold ${plan.renewablePct === 100 ? 'text-brand-600' : 'text-slate-800'}">${plan.renewablePct}%</span>
+                  </td>
+                `).join('')}
+              </tr>
+              <tr>
+                <td class="p-5 font-bold text-slate-600">Monthly Base Fee</td>
+                ${selectedPlans.map(plan => `
+                  <td class="p-5 font-semibold text-slate-700">$${plan.baseFee.toFixed(2)}</td>
+                `).join('')}
+              </tr>
+              <tr>
+                <td class="p-5 font-bold text-slate-600">Early Termination Fee</td>
+                ${selectedPlans.map(plan => `
+                  <td class="p-5 font-semibold text-slate-700">${plan.etf === 0 ? '$0 (No Penalty)' : '$' + plan.etf}</td>
+                `).join('')}
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    // Close modal when clicking backdrop
+    document.getElementById('compareModal').addEventListener('click', function (e) {
+      if (e.target === this) closeCompareModal();
+    });
+
+    // Initialize App on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderTierPresets();
+      recalculateAndRender();
+    });
+  </script>
+</body>
+</html>
